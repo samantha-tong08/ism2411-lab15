@@ -5,5 +5,5 @@
 ## How to Run
 From this folder:
 ```
-python 3 aggregate.py
+python3 aggregate.py
 ```
