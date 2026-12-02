@@ -1,8 +1,11 @@
 # Self Assessment Questions
 
-# 1.
+# 1. I think they can understand the key findings for q1, q2, and q4, but they may not understand q3 or its seaborn equivalent. The labeling on the x axis needs to be smaller since it is a little hard to see the bars.
 # 2. 
-# 3.
+# South drove $660,180.68 in revenue, which is ~29% above the regional average of ~$512,000.
+# August drove ~$243,000 in revenue, which is 41.6% above the monthly average.
+# The mean order size of $444.40 is 204.4% above the median of $145.99.
+# 3. Seaborn version seems unclear because I did it for each original chart, but they all practically looked the same to me. It seems like I am doing something wrong.
 
 import pandas as pd
 
@@ -43,8 +46,8 @@ df["month"] = df["order_date"].dt.month
 
 monthly = df.groupby("month")["revenue"].sum().reset_index()
 
-month_names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
-               "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+month_names = ["January", "February", "March", "April", "May", "June",
+               "July", "August", "September", "October", "November", "December"]
 
 plt.figure(figsize=(10, 5))
 plt.plot(monthly["month"], monthly["revenue"], marker="o", color="#fbbf24")
