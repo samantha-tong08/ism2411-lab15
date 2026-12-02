@@ -1,8 +1,16 @@
+# Self Assessment Questions
+
+# 1.
+# 2. 
+# 3.
+
 print(" --- Exercise #1: Revenue by region ---")
 
 import pandas as pd
 
 import matplotlib.pyplot as plt
+
+import seaborn as sns
 
 df = pd.read_csv("data/clean_sales.csv")
 print(df.columns)
@@ -22,6 +30,8 @@ plt.close()
 top_region = region_totals["region"].iloc[0]
 top_revenue = region_totals["revenue"].iloc[0]
 print(f"The top region is {top_region} with ${top_revenue:,.2f} in revenue.")
+
+# Business question: Which region has the highest revenue?
 
 print(" --- Exercise #2: Monthly revenue trend ---")
 
@@ -51,10 +61,12 @@ percent_above = (peak_revenue - average_revenue) / average_revenue * 100
 
 print(f"The peak month is {month_names[peak_month_number - 1]}, which is {percent_above:.1f}% above the monthly average.")
 
+# Business question: Which month generated the most revenue?
+
 print(" --- Exercise #3: Order size distribution ---")
 
 plt.figure(figsize=(8, 5))
-plt.hist(df["revenue"], bins=20, color="#fbbf24", edgecolor="black")
+plt.hist(df["revenue"], bins=20, color="#fbbf24", edgecolor="#000000")
 plt.title("Distribution of Order Size")
 plt.xlabel("Order Revenue ($)")
 plt.ylabel("Number of Orders")
@@ -74,6 +86,8 @@ elif mean_revenue < median_revenue * 0.95:
 else:
     print("The distribution is approximately symmetric so it's fine to choose either the mean or the median.")
 
+# Business question: How are all of the orders distributed in terms of revenue?
+
 print(" --- Exercise #4: Your own business question ---")
 
 # Which product category is ordered the most?
@@ -86,7 +100,7 @@ category_counts = category_counts.sort_values("order_count", ascending=False)
 
 plt.figure(figsize=(10, 5))
 plt.bar(category_counts[category_column], category_counts["order_count"],
-        color="#fbbf24", edgecolor="black")
+        color="#fbbf24", edgecolor="#000000")
 plt.title("Number of Orders by Product Category")
 plt.xlabel("Product Category")
 plt.ylabel("Number of Orders")
@@ -101,8 +115,30 @@ print(f"The most ordered category is {top_category} with {top_count:,} orders.")
 
 print(" --- Exercise #5: Seaborn version ---")
 
+# Seaborn version of the q3 chart
 
+plt.figure(figsize=(8, 5))
+sns.histplot(data=df, x="revenue", bins=20, color="#fbbf24")
+plt.title("Distribution of Order Size (Seaborn)")
+plt.xlabel("Order Revenue ($)")
+plt.ylabel("Number of Orders")
+plt.tight_layout()
+plt.savefig("charts/q5_seaborn_order_distribution.png")
+plt.close()
 
 print(" --- Exercise #6: Multiple aggregations ---")
 
-print(" --- Exercise #7: Notebook tidy-up ---")
+region_summary = df.groupby("region")["revenue"].agg(
+    total_revenue="sum",
+    order_count="count"
+).reset_index()
+
+region_summary["avg_order_value"] = region_summary["total_revenue"] / region_summary["order_count"]
+
+print(region_summary)
+
+most_orders_row = region_summary["order_count"].idxmax()
+highest_avg_row = region_summary["avg_order_value"].idxmax()
+
+print(f"Most orders: {region_summary['region'].iloc[most_orders_row]}")
+print(f"Highest average order value: {region_summary['region'].iloc[highest_avg_row]}")
