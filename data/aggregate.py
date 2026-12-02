@@ -4,13 +4,15 @@
 # 2. 
 # 3.
 
-print(" --- Exercise #1: Revenue by region ---")
-
 import pandas as pd
 
 import matplotlib.pyplot as plt
 
 import seaborn as sns
+
+print(" --- Exercise #1: Revenue by region ---")
+
+# Business question: Which region has the highest revenue?
 
 df = pd.read_csv("data/clean_sales.csv")
 print(df.columns)
@@ -24,16 +26,17 @@ plt.title("Total Revenue by Region")
 plt.xlabel("Region")
 plt.ylabel("Revenue ($)")
 plt.tight_layout()
-plt.savefig("charts/q1_revenue_by_region.png")
-plt.close()
+plt.savefig("charts/q1_revenue_by_region.png", dpi=150)
+plt.show()
 
 top_region = region_totals["region"].iloc[0]
 top_revenue = region_totals["revenue"].iloc[0]
+
 print(f"The top region is {top_region} with ${top_revenue:,.2f} in revenue.")
 
-# Business question: Which region has the highest revenue?
-
 print(" --- Exercise #2: Monthly revenue trend ---")
+
+# Business question: Which month generated the most revenue?
 
 df["order_date"] = pd.to_datetime(df["order_date"])
 df["month"] = df["order_date"].dt.month
@@ -50,8 +53,8 @@ plt.title("Monthly Revenue Trend")
 plt.xlabel("Month")
 plt.ylabel("Revenue ($)")
 plt.tight_layout()
-plt.savefig("charts/q2_monthly_trend.png")
-plt.close()
+plt.savefig("charts/q2_monthly_trend.png", dpi=150)
+plt.show()
 
 average_revenue = monthly["revenue"].mean()
 peak_row = monthly["revenue"].idxmax()
@@ -61,21 +64,22 @@ percent_above = (peak_revenue - average_revenue) / average_revenue * 100
 
 print(f"The peak month is {month_names[peak_month_number - 1]}, which is {percent_above:.1f}% above the monthly average.")
 
-# Business question: Which month generated the most revenue?
-
 print(" --- Exercise #3: Order size distribution ---")
+
+# Business question: How are all of the orders distributed in terms of revenue?
 
 plt.figure(figsize=(8, 5))
 plt.hist(df["revenue"], bins=20, color="#fbbf24", edgecolor="#000000")
-plt.title("Distribution of Order Size")
+plt.title("Order Size Distribution")
 plt.xlabel("Order Revenue ($)")
 plt.ylabel("Number of Orders")
 plt.tight_layout()
-plt.savefig("charts/q3_order_distribution.png")
-plt.close()
+plt.savefig("charts/q3_order_distribution.png", dpi=150)
+plt.show()
 
 median_revenue = df["revenue"].median()
 mean_revenue = df["revenue"].mean()
+
 print(f"Median order size: ${median_revenue:,.2f}")
 print(f"Mean order size: ${mean_revenue:,.2f}")
 
@@ -85,8 +89,6 @@ elif mean_revenue < median_revenue * 0.95:
     print("The distribution is skewed to the left so choosing the median would be better.")
 else:
     print("The distribution is approximately symmetric so it's fine to choose either the mean or the median.")
-
-# Business question: How are all of the orders distributed in terms of revenue?
 
 print(" --- Exercise #4: Your own business question ---")
 
@@ -107,15 +109,18 @@ plt.ylabel("Number of Orders")
 plt.xticks(rotation=45, ha="right")
 plt.tight_layout()
 plt.savefig("charts/q4_custom.png")
-plt.close()
+plt.show()
 
 top_category = category_counts[category_column].iloc[0]
 top_count = category_counts["order_count"].iloc[0]
+
 print(f"The most ordered category is {top_category} with {top_count:,} orders.")
 
 print(" --- Exercise #5: Seaborn version ---")
 
 # Seaborn version of the q3 chart
+
+# Business question (repeated from exercise #3): How are all of the orders distributed in terms of revenue?
 
 plt.figure(figsize=(8, 5))
 sns.histplot(data=df, x="revenue", bins=20, color="#fbbf24")
@@ -123,8 +128,8 @@ plt.title("Distribution of Order Size (Seaborn)")
 plt.xlabel("Order Revenue ($)")
 plt.ylabel("Number of Orders")
 plt.tight_layout()
-plt.savefig("charts/q5_seaborn_order_distribution.png")
-plt.close()
+plt.savefig("charts/q5_seaborn_order_distribution.png", dpi=150)
+plt.show()
 
 print(" --- Exercise #6: Multiple aggregations ---")
 
@@ -142,3 +147,5 @@ highest_avg_row = region_summary["avg_order_value"].idxmax()
 
 print(f"Most orders: {region_summary['region'].iloc[most_orders_row]}")
 print(f"Highest average order value: {region_summary['region'].iloc[highest_avg_row]}")
+
+# Exercise #7 was done throughout for exercises #1-#5.
